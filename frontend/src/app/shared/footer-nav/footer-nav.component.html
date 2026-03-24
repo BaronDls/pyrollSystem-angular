@@ -1,0 +1,8 @@
+<div class="flex justify-between p-4">
+  @for (item of navItems; track item.label) {
+    <button class="flex flex-col justify-between items-center text-sm dark:text-amber-100" >
+      <img class="w-8 h-8 dark:brightness-0 dark:invert" [src]="'/icons/' + item.icon" [alt]="item.label" title="icon" />
+      <span>{{ item.label }}</span>
+    </button>
+  }
+</div>

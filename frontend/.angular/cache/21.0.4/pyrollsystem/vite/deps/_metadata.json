@@ -1,0 +1,43 @@
+{
+  "hash": "bd16af65",
+  "configHash": "85e5866a",
+  "lockfileHash": "6e3f87b7",
+  "browserHash": "94f0d522",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "d950dcda",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "a83c84b6",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "af452e3b",
+      "needsInterop": false
+    },
+    "date-fns": {
+      "src": "../../../../../../node_modules/date-fns/index.js",
+      "file": "date-fns.js",
+      "fileHash": "2ba19708",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-V6ZLDMVU": {
+      "file": "chunk-V6ZLDMVU.js"
+    },
+    "chunk-SOEEASH2": {
+      "file": "chunk-SOEEASH2.js"
+    },
+    "chunk-GOMI4DH3": {
+      "file": "chunk-GOMI4DH3.js"
+    }
+  }
+}

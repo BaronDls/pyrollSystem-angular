@@ -1,0 +1,20 @@
+<div class="flex flex-col p-2 bg-dark_muted rounded-b-lg h-full">
+  <div class="calendar__week grid grid-cols-7 h-8 mb-4 items-center text-center text-sm uppercase">
+    @for (week of weeks; track week) {
+      <div class="font-medium select-none">{{ week }}</div>
+    }
+  </div>
+
+  <div class="select-none gap-px grid grid-cols-7 flex-1 h-full">
+    @for (day of days; track day.id) {
+      <div class="shadow-[0_0_0_1px_rgba(0,0,0,0.1)]">
+        <div class="calendar__day p-2 flex flex-col justify-between rounded-lg">
+          <div class="calendar__day-number text-sm font-medium">
+            {{ day.value }}
+          </div>
+          <div class="calendar__events flex flex-col gap-1"></div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
