@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { config } from './config/env';
+import { env } from './config/env';
 
 // Module Routes
 import userRoutes from './modules/users/presentation/routes/userRoutes';
@@ -11,7 +11,7 @@ import dashboardRoutes from './modules/dashboard/presentation/routes/dashboardRo
 const app = express();
 
 // Middlewares
-app.use(cors({ origin: config.cors.origin }));
+app.use(cors({ origin: env.CORS_ORIGIN }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

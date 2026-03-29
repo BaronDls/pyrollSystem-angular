@@ -1,20 +1,25 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
+import { z } from 'zod';
 
-dotenv.config();
+const envVars = z.object({
+  PORT: z.coerce.number().default(3000),
+  NODE_ENV: z.enum(['development', 'production']).default('development'),
+  MONGODB_URI: z.string().min(1),
+  DB_NAME: z.string().min(1),
+  JWT_SECRET: z.string().min(1),
+  JWT_EXPIRATION: z.string().default('7d'),
 
-export const config = {
-  port: parseInt(process.env.PORT || '3000', 10),
-  nodeEnv: process.env.NODE_ENV || 'development',
-  database: {
-    uri: process.env.MONGODB_URI || 'mongodb://localhost:27017/pyrollsystem',
-    host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT || '27017', 10),
-  },
-  jwt: {
-    secret: process.env.JWT_SECRET || 'your_jwt_secret_key_here',
-    expiration: process.env.JWT_EXPIRATION || '7d',
-  },
-  cors: {
-    origin: process.env.CORS_ORIGIN || 'http://localhost:4200',
-  },
-};
+  CORS_ORIGIN: z.string(),
+});
+
+const parsed = envVars.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error('❌ ENV validation failed:\n');
+
+  parsed.error.issues.forEach((e) => {
+    console.error(`- ${e.path.join('.')}: ${e.message}`);
+  });
+  process.exit(1);
+}
+export const env = parsed.data;
