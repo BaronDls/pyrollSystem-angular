@@ -1,8 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import { config } from './config/env';
-import userRoutes from './presentation/routes/userRoutes';
-import { errorHandler } from './presentation/middlewares/errorHandler';
+
+// Module Routes
+import userRoutes from './modules/users/presentation/routes/userRoutes';
+import shiftRoutes from './modules/shifts/presentation/routes/shiftRoutes';
+import calendarRoutes from './modules/calendar/presentation/routes/calendarRoutes';
+import dashboardRoutes from './modules/dashboard/presentation/routes/dashboardRoutes';
 
 const app = express();
 
@@ -11,26 +15,10 @@ app.use(cors({ origin: config.cors.origin }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Health check
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
-});
-
 // Routes
 app.use('/api/users', userRoutes);
-
-// Error handling
-app.use(errorHandler);
-
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    error: {
-      message: 'Route not found',
-      code: 'NOT_FOUND',
-    },
-  });
-});
+app.use('/api/shifts', shiftRoutes);
+app.use('/api/calendar', calendarRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 export default app;
